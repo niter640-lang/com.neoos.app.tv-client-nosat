@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>NeoTV</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="sidebar">
+            <div class="sidebar-title">NeoTV</div>
+            <div class="nav-item active" id="menu-iptv">🌐 Live IPTV</div>
+            <div class="nav-item" id="menu-mediathek">🎬 Mediatheken</div>
+        </div>
+
+        <div id="content-area">
+            <h1 class="section-title" id="area-title">Live IPTV</h1>
+            
+            <div class="grid-container" id="grid"></div>
+
+            <div id="add-channel-box">
+                <h3>➕ Neuen IPTV Sender hinzufügen</h3>
+                <div class="input-row">
+                    <input type="text" id="add-title" placeholder="Sendername (z.B. WDR)">
+                    <input type="text" id="add-url" placeholder="Stream URL (.m3u8)">
+                    <input type="text" id="add-logo" placeholder="Logo Bild-URL (optional)">
+                    <button id="add-btn" onclick="addNewChannel()">Speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="player-overlay">
+        <video id="native-player" autoplay></video>
+    </div>
+
+    <div id="webview-overlay">
+        <iframe id="ard-webview" src=""></iframe>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
